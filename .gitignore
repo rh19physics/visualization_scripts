@@ -1,0 +1,45 @@
+# Python cache / compiled
+**pycache**/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*.bak
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Python environment files
+.env
+.python-version
+
+# Matplotlib / visualization cache
+
+.matplotlib/
+
+# Large binary data
+*.h5
+*.hdf5
+*.npz
+
+# General outputs
+*.mp4
+*.zip
+*.tar.gz
