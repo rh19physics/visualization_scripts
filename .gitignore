@@ -1,7 +1,5 @@
 # Python cache / compiled
 **pycache**/
-*.py[cod]
-*$py.class
 
 # Jupyter Notebook
 .ipynb_checkpoints/
@@ -29,9 +27,9 @@ Thumbs.db
 # Python environment files
 .env
 .python-version
+.virtual_documents/
 
 # Matplotlib / visualization cache
-
 .matplotlib/
 
 # Large binary data
@@ -40,6 +38,7 @@ Thumbs.db
 *.npz
 
 # General outputs
+media/
 *.mp4
 *.zip
 *.tar.gz
