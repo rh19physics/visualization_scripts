@@ -160,9 +160,9 @@ class RandomWalkCloud(Scene):
             counter_values.add(c_value)
 
         # ── Step counter ──
-        step_label = Text("steps: ", font_size=22, color=GREY_B)
-        step_label.to_edge(UP, buff=0.3).shift(RIGHT * 0.5)
-        step_value = Integer(0, font_size=26, color=WHITE)
+        step_label = Text("steps: ", font_size=28, color=GREY_B)
+        step_label.to_edge(UP, buff=0.3).shift(RIGHT * 2.5)
+        step_value = Integer(0, font_size=28, color=WHITE)
         step_value.next_to(step_label, RIGHT, buff=0.1)
 
         # ── Title ──
@@ -170,7 +170,7 @@ class RandomWalkCloud(Scene):
             "Random Walkers Spreading from the Origin",
             font_size=28, color=WHITE, weight=BOLD,
         )
-        title.to_edge(UP, buff=0.3).shift(LEFT * 1.5)
+        title.to_edge(UP, buff=0.3).shift(LEFT * 3)
 
         # ── Build the scene ──
         self.add(panels, labels, origin_markers)
