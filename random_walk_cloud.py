@@ -1,20 +1,3 @@
-"""
-Random Walk Recurrence — Many-Walker Cloud Comparison
-=====================================================
-Scene 3 (the visual centerpiece): Launch N walkers from the origin
-simultaneously in 1D, 2D, and 3D side-by-side. Watch the cloud spread
-and see how the origin "loses" its walkers in higher dimensions.
-
-Usage in Jupyter:
-    %run random_walk_cloud.py
-    # then in next cell:
-    %%manim -qh RandomWalkCloud
-    # (the class is already defined)
-
-Or from command line:
-    manim -qh random_walk_cloud.py RandomWalkCloud
-"""
-
 import random
 import numpy as np
 from manim import *
@@ -72,27 +55,24 @@ def count_returns(positions_array, dim):
     return counts
 
 
-# ── Main Scene ──────────────────────────────────────────────────────
-
 class RandomWalkCloud(Scene):
     """
     Three side-by-side panels showing N walkers spreading from the origin
-    in 1D, 2D, and 3D. The visual contrast makes the recurrence/transience
-    distinction viscerally obvious.
+    in 1D, 2D, and 3D.
     """
 
     def construct(self):
-        # ── Parameters (tweak these!) ──
-        N_WALKERS = 500
-        N_STEPS = 200         # total simulation steps
-        DISPLAY_STEPS = 100   # how many steps to animate (subsample for speed)
+        # ── Parameters ──
+        N_WALKERS = 100
+        N_STEPS = 400         # total simulation steps
+        DISPLAY_STEPS = 200   # how many steps to animate (subsample for speed)
         DOT_RADIUS = 0.03
         DOT_OPACITY = 0.6
 
         # Spatial scaling: how many lattice units map to 1 manim unit
-        SCALE_1D = 0.12
-        SCALE_2D = 0.09
-        SCALE_3D = 0.07
+        SCALE_1D = 0.03
+        SCALE_2D = 0.03
+        SCALE_3D = 0.03
 
         # ── Simulate all walks upfront ──
         np.random.seed(10)  # reproducible for iteration; remove for final
@@ -197,7 +177,7 @@ class RandomWalkCloud(Scene):
         self.add(dots_1d, dots_2d, dots_3d)
         self.add(counter_labels, counter_values)
         self.add(step_label, step_value)
-        # self.add(title)  # uncomment if you want the title
+        self.add(title)
 
         self.wait(0.5)
 
@@ -244,120 +224,8 @@ class RandomWalkCloud(Scene):
             # Play all at once — the simultaneous movement IS the point
             self.play(
                 *anims,
-                run_time=0.25,  # fast for social media pacing
+                run_time=0.1,
                 rate_func=linear,
             )
 
         self.wait(1.5)
-
-
-# ── Bonus: Opening quote scene ──────────────────────────────────────
-
-class KakutaniQuote(Scene):
-    """Scene 1: The hook."""
-
-    def construct(self):
-        quote = Text(
-            '"A drunk man will find his way home,\n'
-            'but a drunk bird may get lost forever."',
-            font_size=36,
-            color=WHITE,
-            line_spacing=1.4,
-            weight=BOLD,
-        )
-        attribution = Text("— Shizuo Kakutani", font_size=24, color=GREY_B)
-        attribution.next_to(quote, DOWN, buff=0.5)
-
-        group = VGroup(quote, attribution)
-        self.play(FadeIn(group, shift=UP * 0.3), run_time=2)
-        self.wait(2)
-        self.play(FadeOut(group), run_time=1)
-
-
-# ── Bonus: Return count comparison scene ────────────────────────────
-
-class ReturnComparison(Scene):
-    """
-    Scene 4: Show cumulative returns to origin over time as three curves.
-    The 1D curve climbs steadily, 2D slowly, 3D flatlines.
-    """
-
-    def construct(self):
-        N_WALKERS = 500
-        N_STEPS = 1000
-
-        np.random.seed(42)
-        pos_1d = simulate_walkers_1d(N_WALKERS, N_STEPS)
-        pos_2d = simulate_walkers_2d(N_WALKERS, N_STEPS)
-        pos_3d = simulate_walkers_3d(N_WALKERS, N_STEPS)
-
-        # Cumulative returns: sum over walkers, cumsum over time
-        cum_1d = np.cumsum(count_returns(pos_1d, 1)).astype(float)
-        cum_2d = np.cumsum(count_returns(pos_2d, 2)).astype(float)
-        cum_3d = np.cumsum(count_returns(pos_3d, 3)).astype(float)
-
-        # Normalize for nice plotting
-        max_val = max(cum_1d[-1], 1)
-
-        axes = Axes(
-            x_range=[0, N_STEPS, N_STEPS // 5],
-            y_range=[0, max_val * 1.1, max_val // 4],
-            x_length=10,
-            y_length=5,
-            axis_config={"include_tip": True, "tip_shape": StealthTip},
-            x_axis_config={"numbers_to_include": range(0, N_STEPS + 1, N_STEPS // 5)},
-        ).shift(DOWN * 0.3)
-
-        x_label = axes.get_x_axis_label("\\text{steps}", direction=DOWN)
-        y_label = axes.get_y_axis_label("\\text{cumulative returns}", direction=LEFT)
-
-        # Build line graphs
-        def make_graph(data, color):
-            points = [
-                axes.c2p(t, data[t])
-                for t in range(0, N_STEPS + 1, 2)  # subsample for smoothness
-            ]
-            line = VMobject(color=color, stroke_width=3)
-            line.set_points_smoothly(points)
-            return line
-
-        graph_1d = make_graph(cum_1d, BLUE)
-        graph_2d = make_graph(cum_2d, GREEN)
-        graph_3d = make_graph(cum_3d, ORANGE)
-
-        # Labels
-        label_1d = Text("1D", font_size=24, color=BLUE)
-        label_2d = Text("2D", font_size=24, color=GREEN)
-        label_3d = Text("3D", font_size=24, color=ORANGE)
-        label_1d.next_to(graph_1d.get_end(), RIGHT, buff=0.2)
-        label_2d.next_to(graph_2d.get_end(), RIGHT, buff=0.2)
-        label_3d.next_to(graph_3d.get_end(), RIGHT, buff=0.2)
-
-        title = Text(
-            "Cumulative Returns to the Origin",
-            font_size=30, weight=BOLD,
-        ).to_edge(UP, buff=0.4)
-
-        subtitle = Text(
-            f"({N_WALKERS} walkers, {N_STEPS} steps each)",
-            font_size=20, color=GREY_B,
-        ).next_to(title, DOWN, buff=0.15)
-
-        self.play(FadeIn(axes), FadeIn(x_label), FadeIn(y_label))
-        self.play(Write(title), Write(subtitle))
-        self.wait(0.5)
-
-        # Animate all three curves growing simultaneously
-        self.play(
-            Create(graph_1d),
-            Create(graph_2d),
-            Create(graph_3d),
-            run_time=5,
-            rate_func=linear,
-        )
-        self.play(
-            FadeIn(label_1d, shift=RIGHT * 0.2),
-            FadeIn(label_2d, shift=RIGHT * 0.2),
-            FadeIn(label_3d, shift=RIGHT * 0.2),
-        )
-        self.wait(2)
