@@ -175,7 +175,6 @@ class RandomWalkCloud(Scene):
         )
         title.to_edge(UP*1.6, buff=0.3).shift(LEFT * 3)
 
-        # ── Build the scene ──
         self.add(panels, labels, origin_markers)
         self.add(dots_1d, dots_2d, dots_3d)
         self.add(counter_labels, counter_values)
@@ -224,7 +223,6 @@ class RandomWalkCloud(Scene):
             anims.append(counter_values[2].animate.set_value(int(cum_returns_3d[t])))
             anims.append(step_value.animate.set_value(int(t)))
 
-            # Play all at once — the simultaneous movement IS the point
             self.play(
                 *anims,
                 run_time=0.1,
