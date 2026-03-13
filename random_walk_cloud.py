@@ -91,7 +91,7 @@ class RandomWalkCloud(Scene):
         # Left (1D): centered at (-4.2, 0)
         # Middle (2D): centered at (0, 0)
         # Right (3D): centered at (4.2, 0)
-        panel_centers = [LEFT * 4.2, ORIGIN, RIGHT * 4.2]
+        panel_centers = [LEFT * 4.2 + DOWN * 0.5, DOWN * 0.5, RIGHT * 4.2 + DOWN * 0.5]
         panel_width = 3.8
 
         # Panel borders and labels
@@ -160,23 +160,26 @@ class RandomWalkCloud(Scene):
             counter_values.add(c_value)
 
         # ── Step counter ──
-        step_label = Text("steps: ", font_size=28, color=GREY_B)
-        step_label.to_edge(UP, buff=0.3).shift(RIGHT * 2.5)
-        step_value = Integer(0, font_size=28, color=WHITE)
+        walker_label = Text(f"walkers: {N_WALKERS}", font_size=28, color=GREY_B)
+        step_label = Text("steps: ", font_size=32, color=GREY_B)
+        step_label.to_edge(UP*3, buff=0.3)
+        step_value = Integer(0, font_size=32, color=WHITE)
         step_value.next_to(step_label, RIGHT, buff=0.1)
+        # walker_label.next_to(step_label, LEFT, buff=0.1)
+        walker_label.to_edge(UP*3, buff=0.3).shift(LEFT * 4)
 
         # ── Title ──
         title = Text(
             "Random Walkers Spreading from the Origin",
-            font_size=28, color=WHITE, weight=BOLD,
+            font_size=26, color=WHITE, weight=BOLD,
         )
-        title.to_edge(UP, buff=0.3).shift(LEFT * 3)
+        title.to_edge(UP*1.6, buff=0.3).shift(LEFT * 3)
 
         # ── Build the scene ──
         self.add(panels, labels, origin_markers)
         self.add(dots_1d, dots_2d, dots_3d)
         self.add(counter_labels, counter_values)
-        self.add(step_label, step_value)
+        self.add(step_label, step_value, walker_label)
         self.add(title)
 
         self.wait(0.5)
